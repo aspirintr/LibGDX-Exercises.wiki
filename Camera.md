@@ -1,3 +1,4 @@
+# Camera Basics
 Here is the full isometric image of town map to be used in this tutorial:
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/isometric_map.jpg)
 
@@ -117,7 +118,9 @@ The result is aligned:
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/17.28.16.png)
 
-Note that pixels are not perfectly square because our window size is not square (640x480). To fix that aspect ratio problem, instead of initiating the camera with 10, 10, we can use the same aspect ratio. To do so, modify the code:
+Note that pixels are not perfectly square because our window size is not square (640x480). 
+# Aspect ratio
+To fix that aspect ratio problem, instead of initiating the camera with 10, 10, we can use the same aspect ratio. To do so, modify the code:
 
 ```java
 
@@ -236,4 +239,5 @@ Terminal output (note that camera viewport size is same as window size):
 When I resize the window using my mouse, the image does not become distorted:
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.28.46.png)
 
-
+# Moving, zooming, rotating the camera
+sdf
