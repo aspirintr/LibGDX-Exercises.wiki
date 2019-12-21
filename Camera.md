@@ -496,3 +496,22 @@ The output image is showing the overview camera's screen. The boundaries of the 
 When the key N is pressed, closeup camera screen is visible:
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/23.26.37.png)
 
+
+The overview camera only covers the small portion of the town image. Let's make it cover the full image so that we can see where the closeup camera is looking at. 
+
+In the code, we only need to change viewport size of the overview camera to actual image size keeping the aspect ratio.
+
+```java
+    @Override
+    public void resize (int width, int height){
+        ...
+        overviewCamera.setToOrtho(false,
+                img.getTexture().getHeight() * aspect_ratio ,
+                img.getTexture().getHeight());
+        ...
+    }
+```
+
+You can see a tiny red rectangle at the left bottom of the town indicating the borders of closeup camere:
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/23.55.07.png)
