@@ -372,12 +372,11 @@ Image output when "N" is pressed:
 ## Project, Unproject
 Let's say you want to see the boundaries of the zoom camera (closeup camera) on the overview camera. When the closeup camera moves around and zooms, you want to see which part of the town it looks at.
 
-To do so, we need first positions of the corners of closeup camera's view on the overview camera's view. In order to do that, we need a two staged operation:
-1. first, find real world coordinates of corner positions of closeup camera,
-2. convert those locations to closeup camera's coordinates.
-First part is **unprojecting** from closeup camera's coordinate system. Second part is **projecting** real world coordinate  to overview camera's coordinate. See the full code below. 
+To do so, we need first positions of the corners of closeup camera's view on the overview camera's view. In order to do that, we need to find real world coordinates of corner positions of closeup camera.
 
-Note that in projection and unprojection operations, y axis grows downwards. Top left coordinate of the camera is 0, 0.
+ See the full code below. 
+
+Note that in unprojection operation, y axis grows downwards. Top left coordinate of the camera is 1, 1.
 ```java
 package com.exercises.camera;
 
@@ -422,22 +421,14 @@ public class cameraExercise extends ApplicationAdapter {
         Gdx.gl.glClearColor(1, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         float delta = Gdx.graphics.getDeltaTime();
-        Vector3 o_lt, o_lb, o_rt, o_rb; //boundaries of closeup camera in overview camera's screen.
-                                        //left-top, left-bottom, right-top, right-bottom
 
         // Below, left-top, left-bottom, right-top, right-bottom coordinates of closeupCamera mapped to
         // real world positions.
-        Vector3 lt = closeupCamera.unproject(new Vector3(0,0,0));
-        Vector3 lb = closeupCamera.unproject(new Vector3(0, closeupCamera.viewportHeight,0));
-        Vector3 rt = closeupCamera.unproject(new Vector3(closeupCamera.viewportWidth,0,0));
+        Vector3 lt = closeupCamera.unproject(new Vector3(1,1,0));
+        Vector3 lb = closeupCamera.unproject(new Vector3(1, closeupCamera.viewportHeight,0));
+        Vector3 rt = closeupCamera.unproject(new Vector3(closeupCamera.viewportWidth,1,0));
         Vector3 rb = closeupCamera.unproject(new Vector3(closeupCamera.viewportWidth, closeupCamera.viewportHeight,0));
 
-        // World positions are mapped to overview camera positions
-        // those positions indicate corners of closeup camera's viewport on overview camera's screen
-        o_lt = overviewCamera.project(lt);
-        o_lb = overviewCamera.project(lb);
-        o_rt = overviewCamera.project(rt);
-        o_rb = overviewCamera.project(rb);
 
         if (Gdx.input.isKeyPressed(Input.Keys.M)){
             closeupCameraIsSelected = false;
@@ -461,7 +452,7 @@ public class cameraExercise extends ApplicationAdapter {
         shRenderer.begin(ShapeRenderer.ShapeType.Line);
         shRenderer.setColor(Color.RED);
         if (!closeupCameraIsSelected){
-            shRenderer.rect(o_lb.x, o_lb.y, o_rb.x - o_lb.x, o_lt.y - o_lb.y);
+            shRenderer.rect(lb.x, lb.y, rb.x - lb.x, lt.y - lb.y);
         }
         shRenderer.end();
     }
@@ -512,6 +503,7 @@ In the code, we only need to change viewport size of the overview camera to actu
     }
 ```
 
-You can see a tiny red rectangle at the left bottom of the town indicating the borders of closeup camere:
+You can see a small red rectangle at the left bottom of the town indicating the borders of closeup camera:
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/23.55.07.png)
+
