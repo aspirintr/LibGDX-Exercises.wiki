@@ -296,10 +296,6 @@ public class cameraExercise extends ApplicationAdapter {
 
         closeupCamera = new OrthographicCamera();
         closeupCameraIsSelected = false;
-        Gdx.app.log(TAG, "Camera size: " + overviewCamera.viewportWidth + ", " + overviewCamera.viewportHeight);
-        Gdx.app.log(TAG, "aspect ratio: " + aspect_ratio);
-        Gdx.app.log(TAG, "Window size: " + Gdx.graphics.getWidth() + ", " + Gdx.graphics.getHeight());
-        Gdx.app.log(TAG, "Image size: " + img.getTexture().getWidth() + ", " + img.getTexture().getHeight());
     }
 
     @Override
