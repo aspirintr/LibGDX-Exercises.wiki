@@ -23,6 +23,7 @@ public class cameraExercise extends ApplicationAdapter {
         batch = new SpriteBatch();
         img = new Sprite(new Texture("isometric_map.jpg"));
         Gdx.app.log(TAG, "Window size: " + Gdx.graphics.getWidth() + ", " + Gdx.graphics.getHeight());
+        Gdx.app.log(TAG, "Image size: " + img.getTexture().getWidth() + ", " + img.getTexture().getHeight());
     }
 
     @Override
@@ -44,9 +45,12 @@ public class cameraExercise extends ApplicationAdapter {
 
 ```
 Terminal output:
-`
+
+```
 [com.exercises.camera.cameraExercise] Window size: 640, 480
-`
+[com.exercises.camera.cameraExercise] Image size: 3508, 2480
+```
+
 The result (image below) shows left bottom part of the full image in original size. Note that there is no aspect ratio problem. Also note that we have not created any camera. Default camera of the world is used.
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/16.04.37.png)
 
@@ -54,3 +58,28 @@ See what happens if I resize the game window:
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/16.33.52.png)
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/16.34.04.png)
+
+Let's add a camera (only the modified code is shown):
+
+```java
+public class cameraExercise extends ApplicationAdapter {
+    ...
+    OrthographicCamera overviewCamera;
+    ...
+    @Override
+    public void create () {
+        ...
+        overviewCamera = new OrthographicCamera();
+        ...
+    }
+
+    @Override
+    public void render () {
+        ...
+**        overviewCamera.update();**
+        **batch.setProjectionMatrix(overviewCamera.combined);**
+        batch.begin();
+        ...
+    }
+}
+```
