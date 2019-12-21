@@ -217,5 +217,23 @@ Terminal output:
 Image output (after I resize the window using my mouse):
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.03.06.png)
 
-Now, let's try keeping the size of the image original. Mo
+Now, let's try keeping the size of the image original while resizing the window. To do so, there should be exactly same number of pixels of the image with the pixel size of the window. That is, when the window height is 480 pixels, 480 pixels of the image have to be visible vertically. Therefore, camera viewport size has to be same as window size:
+
+```java
+        overviewCamera.setToOrtho(false,
+                Gdx.graphics.getWidth() ,
+                Gdx.graphics.getHeight());
+```
+
+Terminal output (note that camera viewport size is same as window size):
+
+```
+[com.exercises.camera.cameraExercise] Camera size: 1200.0, 480.0
+[com.exercises.camera.cameraExercise] aspect ratio: 2.5
+[com.exercises.camera.cameraExercise] Window size: 1200, 480
+[com.exercises.camera.cameraExercise] Image size: 3508, 2480
+```
+When I resize the window using my mouse, the image does not become distorted:
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.28.46.png)
+
 
