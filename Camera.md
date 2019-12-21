@@ -239,5 +239,27 @@ Terminal output (note that camera viewport size is same as window size):
 When I resize the window using my mouse, the image does not become distorted:
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.28.46.png)
 
-# Moving, zooming, rotating the camera
-sdf
+# Moving, zooming and rotating the camera
+The below code moves the camera to right when right arrow is pressed, zoom if Z, rotate if R is pressed. The movement is relative to delta time which is the time passed after the last rendered picture.
+```java
+    @Override
+    public void render () {
+        ...
+        float delta = Gdx.graphics.getDeltaTime();
+        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)){
+            overviewCamera.translate(10 * delta,0);
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.Z)){
+            overviewCamera.zoom -= 0.1 * delta;
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.R)){
+            overviewCamera.rotate(1 * delta);
+        }
+        overviewCamera.update();
+        ...
+    }
+```
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.56.19.png)
+
+
