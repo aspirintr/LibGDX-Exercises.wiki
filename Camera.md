@@ -191,6 +191,31 @@ This time, a red bar appeared on top as shown below image.
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/18.48.19.png)
 
+Now, I want to resize the window using my mouse but also do not want any stretching distortion on my image. To do so, I need to write a code in the **resize** method which is called each time the window is resized. Also, I need to recalculate the aspect ratio because the window size is changed:
 
+```java
+    @Override
+    public void resize (int width, int height){
+        aspect_ratio = (float) Gdx.graphics.getWidth() / Gdx.graphics.getHeight();
+        overviewCamera.setToOrtho(false,
+                img.getTexture().getWidth() ,
+                img.getTexture().getWidth() / aspect_ratio);
+        overviewCamera.update();
+        Gdx.app.log(TAG, "Camera size: " + overviewCamera.viewportWidth + ", " + overviewCamera.viewportHeight);
+        Gdx.app.log(TAG, "aspect ratio: " + aspect_ratio);
+        Gdx.app.log(TAG, "Window size: " + Gdx.graphics.getWidth() + ", " + Gdx.graphics.getHeight());
+        Gdx.app.log(TAG, "Image size: " + img.getTexture().getWidth() + ", " + img.getTexture().getHeight());
+    }
+```
+Terminal output:
+```
+[com.exercises.camera.cameraExercise] Camera size: 3508.0, 4162.603
+[com.exercises.camera.cameraExercise] aspect ratio: 0.8427419
+[com.exercises.camera.cameraExercise] Window size: 418, 496
+[com.exercises.camera.cameraExercise] Image size: 3508, 2480
+```
+Image output (after I resize the window using my mouse):
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.03.06.png)
 
+Now, let's try keeping the size of the image original. Mo
 
