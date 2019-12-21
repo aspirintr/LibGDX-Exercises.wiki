@@ -54,7 +54,7 @@ Terminal output:
 The result (image below) shows left bottom part of the full image in original size. Note that there is no aspect ratio problem. Also note that we have not created any camera. Default camera of the world is used.
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/16.04.37.png)
 
-See what happens if I resize the game window:
+See what happens if I resize the game window using mouse cursor:
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/16.33.52.png)
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/16.34.04.png)
@@ -117,4 +117,80 @@ The result is aligned:
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/17.28.16.png)
 
-Note that pixels are not perfectly square because our window size is not square (640x480). To fix that aspect ratio problem, instead of initiating the camera with 10, 10, we can use the same aspect ratio.
+Note that pixels are not perfectly square because our window size is not square (640x480). To fix that aspect ratio problem, instead of initiating the camera with 10, 10, we can use the same aspect ratio. To do so, modify the code:
+
+```java
+
+    @Override
+    public void create () {
+        ...
+        aspect_ratio = (float) Gdx.graphics.getWidth() / Gdx.graphics.getHeight();
+        overviewCamera = new OrthographicCamera(10f * aspect_ratio,10);
+        Gdx.app.log(TAG, "aspect ratio: " + aspect_ratio);
+        ...
+    }
+```
+Terminal Output:
+
+```
+[com.exercises.camera.cameraExercise] aspect ratio: 1.3333334
+```
+The output image has now square pixels which means that our image will not have size distortion. The output has 10 pixels vertically, 13.333 pixels horizontally.:
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/18.27.52.png)
+
+Now, suppose that we want to show the full image on the screen. Then obviously we need to change 10 by 10 size to image size keeping the aspect ratio same. I will keep height of the camera viewport same and modify the width according to aspect ratio:
+
+```java
+        overviewCamera = new OrthographicCamera(10f * aspect_ratio,10); //we will overwrite the size below
+        overviewCamera.setToOrtho(false,
+                img.getTexture().getHeight() * aspect_ratio, //width of the viewport
+                img.getTexture().getHeight());               //height
+        overviewCamera.position.set(overviewCamera.viewportWidth/2f, overviewCamera.viewportHeight/2f,0);
+
+
+        Gdx.app.log(TAG, "Camera size: " + overviewCamera.viewportWidth + ", " + overviewCamera.viewportHeight);
+        Gdx.app.log(TAG, "aspect ratio: " + aspect_ratio);
+        Gdx.app.log(TAG, "Window size: " + Gdx.graphics.getWidth() + ", " + Gdx.graphics.getHeight());
+        Gdx.app.log(TAG, "Image size: " + img.getTexture().getWidth() + ", " + img.getTexture().getHeight());
+``` 
+Terminal output:
+```
+[com.exercises.camera.cameraExercise] Camera size: 3306.6667, 2480.0
+[com.exercises.camera.cameraExercise] aspect ratio: 1.3333334
+[com.exercises.camera.cameraExercise] Window size: 640, 480
+[com.exercises.camera.cameraExercise] Image size: 3508, 2480
+```
+
+As it is seen in the output image below, right side of the image is cropped because I kept the height same as the original image.
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/18.38.23.png)
+
+So, let's try keeping the height of the image and adjusting window width accordingly:
+
+```java
+        overviewCamera.setToOrtho(false,
+                img.getTexture().getWidth() ,
+                img.getTexture().getWidth() / aspect_ratio);
+
+        Gdx.app.log(TAG, "Camera size: " + overviewCamera.viewportWidth + ", " + overviewCamera.viewportHeight);
+        Gdx.app.log(TAG, "aspect ratio: " + aspect_ratio);
+        Gdx.app.log(TAG, "Window size: " + Gdx.graphics.getWidth() + ", " + Gdx.graphics.getHeight());
+        Gdx.app.log(TAG, "Image size: " + img.getTexture().getWidth() + ", " + img.getTexture().getHeight());
+```
+
+Terminal output (note that the height of the camera is now larger than image size):
+```
+[com.exercises.camera.cameraExercise] Camera size: 3508.0, 2631.0
+[com.exercises.camera.cameraExercise] aspect ratio: 1.3333334
+[com.exercises.camera.cameraExercise] Window size: 640, 480
+[com.exercises.camera.cameraExercise] Image size: 3508, 2480
+```
+
+This time, a red bar appeared on top as shown below image.
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/18.48.19.png)
+
+
+
+
