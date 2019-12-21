@@ -61,6 +61,7 @@ See what happens if I resize the game window:
 
 Let's add a camera (only the modified code is shown):
 
+
 ```java
 public class cameraExercise extends ApplicationAdapter {
     ...
@@ -76,10 +77,44 @@ public class cameraExercise extends ApplicationAdapter {
     @Override
     public void render () {
         ...
-**        overviewCamera.update();**
-        **batch.setProjectionMatrix(overviewCamera.combined);**
+        overviewCamera.update();
+        batch.setProjectionMatrix(overviewCamera.combined);
         batch.begin();
         ...
     }
 }
 ```
+Result:
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/16.49.16.png)
+
+Ops! I have forgot to indicate the **viewport size** of the camera. Viewport, basically tells how much of the world is going to be drawn on how much of the screen. I will make another tutorial that covers viewports. So, let's leave the details for now.
+
+If we check out the current viewport size of the camera as follows:
+```java
+Gdx.app.log(TAG, "Camera size: " + overviewCamera.viewportWidth + ", " + overviewCamera.viewportHeight);
+```
+the output would be:
+```
+[com.exercises.camera.cameraExercise] Camera size: 0.0, 0.0
+```
+So, we need to change the viewport size of the camera. We need to just change the initialization of the camera instance. To better understand the effect of viewport size of the camera, let's put 10, 10 and see the result:
+
+```java
+overviewCamera = new OrthographicCamera(10,10);
+```
+the result of setting viewport size of the camera to 10 by 10 is:
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/17.21.51.png)
+
+What is shown is an image with 10 pixels in width and height. This is still the left bottom part of the town image. As you can see, the camera is centered to 0,0 location. We need to move the center to 5,5 to align left bottom of the image to left bottom of the camera. So, we change the position of the camera (translate method of the camera can also be used for this purpose):
+
+```java
+overviewCamera.position.set(overviewCamera.viewportWidth/2f,overviewCamera.viewportHeight/2f,0);
+```
+
+The result is aligned:
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/17.28.16.png)
+
+Note that pixels are not perfectly square because our window size is not square (640x480). To fix that aspect ratio problem, instead of initiating the camera with 10, 10, we can use the same aspect ratio.
