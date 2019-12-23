@@ -41,4 +41,25 @@ platformNinePatch.draw(batch,
                 viewport.getWorldHeight() / 2
         );
         batch.end();
+...
+    private void drawRegionCentered(SpriteBatch batch, TextureRegion region, float x, float y) {
+        batch.draw(
+                region.getTexture(),
+                x - region.getRegionWidth() / 2, // x of the rectangle to be drawn
+                y - region.getRegionHeight() / 2, // y
+                0,                                // origin x (offset)
+                0,                                // origin y
+                region.getRegionWidth(),          // width
+                region.getRegionHeight(),         // height of the rectangle to be drawn
+                1,                                // scale x
+                1,                                // scale y
+                0,                                // rotation
+                region.getRegionX(),              // region x
+                region.getRegionY(),              // region y
+                region.getRegionWidth(),          // region width
+                region.getRegionHeight(),
+                false,                            // Flip x
+                false);                           // Flip y
+    }
+
 ```
