@@ -1,5 +1,3 @@
-In LibGdx, there are many terms, e.g, camera, viewport, screen, game, etc.
-
 The main class in LibGdx is `ApplicationListener`. It has the following methods which are called by the game engine:
 
 * `void	create()` Called when the Application is first created.
