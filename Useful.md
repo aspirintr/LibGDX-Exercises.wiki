@@ -5,6 +5,7 @@ linear.setFilter(TextureFilter.Linear, TextureFilter.Linear);
 ```
 # Nine patch
 ```java
+private static final int EDGE = 8;
 NinePatch platformNinePatch;
 // TODO: Load the platform texture (Look for the file in android/assets)
 platformTexture = new Texture("platform.png");
