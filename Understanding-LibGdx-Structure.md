@@ -97,9 +97,13 @@ This logs into the terminal
 `Gdx.app.error(TAG, "We're about to crash.", throwable);` 
 ## Gdx.graphics
 ```java
-        Gdx.graphics.getHeight(); //Window height
-        Gdx.graphics.getDeltaTime(); // Time passes since the last rendered frame
-        Gdx.graphics.getFramesPerSecond();
-        Gdx.graphics.isFullscreen();
+ Gdx.graphics.getHeight(); //Window height
+Gdx.graphics.getDeltaTime(); // Time passes since the last rendered frame
+Gdx.graphics.getFramesPerSecond();
+Gdx.graphics.isFullscreen();
 ```  
-
+## Gdx.input
+```java
+Gdx.input.isKeyPressed(Input.Keys.RIGHT);
+Gdx.input.getX(); //gets the touched x position 
+```
