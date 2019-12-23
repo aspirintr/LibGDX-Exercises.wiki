@@ -18,3 +18,14 @@ platformNinePatch.draw(batch,
     WORLD_SIZE * 3 / 4 - TEST_SIZE_2 / 2, WORLD_SIZE * 3 / 4 - TEST_SIZE_2 / 2,
     TEST_SIZE_2, TEST_SIZE_2);
 ```
+
+# Animation
+```java
+    private static final float EXPLOSION_FRAME_DURATION = 0.1f;
+    ...
+        Array<TextureRegion> explosionTextures = new Array<TextureRegion>();
+        explosionTextures.add(new TextureRegion(new Texture("explosion-large.png")));
+        explosionTextures.add(new TextureRegion(new Texture("explosion-medium.png")));
+        explosionTextures.add(new TextureRegion(new Texture("explosion-small.png")));
+        explosion = new Animation(EXPLOSION_FRAME_DURATION, explosionTextures, PlayMode.NORMAL);
+```
