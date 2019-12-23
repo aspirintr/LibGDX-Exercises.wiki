@@ -27,3 +27,59 @@ General structure of a game is shown below:
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/12.50.26.png)
 Figure The image is taken from Udacity course.
+
+Sample code for Game and a Screen:
+```java
+public class MyGame extends Game {
+    @Override
+    public void create() {
+        setScreen(new MyScreen());
+    }
+}
+```
+
+```java
+public class MyScreen implements Screen {
+    ScreenViewport viewport;
+
+    @Override
+    public void show() {
+        viewport = new ScreenViewport();
+    }
+
+    @Override
+    public void render(float delta) {
+        viewport.apply();
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+        ...
+        batch.end();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true);
+    }
+
+    @Override
+    public void pause() {
+
+    }
+
+    @Override
+    public void resume() {
+
+    }
+
+    @Override
+    public void hide() {
+    }
+
+    @Override
+    public void dispose() {
+
+    }
+}
+```
