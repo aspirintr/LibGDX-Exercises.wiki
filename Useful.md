@@ -28,4 +28,17 @@ platformNinePatch.draw(batch,
         explosionTextures.add(new TextureRegion(new Texture("explosion-medium.png")));
         explosionTextures.add(new TextureRegion(new Texture("explosion-small.png")));
         explosion = new Animation(EXPLOSION_FRAME_DURATION, explosionTextures, PlayMode.NORMAL);
+        ...
+        batch.begin();
+        float elapsedTime = MathUtils.nanoToSec * (TimeUtils.nanoTime() - startTime);
+        // TODO: Use getKeyFrame() to get the right frame from the walk loop
+        TextureRegion walkLoopTexture = walkLoop.getKeyFrame(elapsedTime);
+
+        drawRegionCentered(
+                batch,
+                walkLoopTexture,
+                viewport.getWorldWidth() / 2,
+                viewport.getWorldHeight() / 2
+        );
+        batch.end();
 ```
