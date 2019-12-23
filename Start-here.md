@@ -5,6 +5,7 @@ Check out in this order:
 * [Camera, Aspect ratio, Unproject](https://github.com/aspirintr/LibGDX-Exercises/wiki/Camera,-Aspect-ratio,-Unproject)
 * [Viewport](https://github.com/aspirintr/LibGDX-Exercises/wiki/viewport)
 * Others
+    * [Input](https://github.com/aspirintr/LibGDX-Exercises/wiki/Input)
     * [Time](https://github.com/aspirintr/LibGDX-Exercises/wiki/Time)
     * [Shape Renderer](https://github.com/aspirintr/LibGDX-Exercises/wiki/Shape-Renderer)
     * [Text](https://github.com/aspirintr/LibGDX-Exercises/wiki/Text)
