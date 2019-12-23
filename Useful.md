@@ -78,3 +78,9 @@ platformNinePatch.draw(batch,
 ```
 # Creating Texture Atlas using TexturePacker GUI
 See https://youtu.be/O0C9ZEdRfZI?t=1337
+In TexturePacker GUI, 
+* import all the sprites
+* choose data format as libGdx,
+* Algorithm => basic
+* Trim => None
+* Size => PoT power of 2
