@@ -75,10 +75,30 @@ viewport = new ScreenViewport(ortCamera); // feed it with the camera to be used.
 //or
 viewport = new ExtendViewport(img.getTexture().getWidth(), img.getTexture().getHeight(),ortCamera);
 ``` 
-In the resize part we update the viewport. In the render method, we call viewport apply. *If you use multiple viewports, you need to call viewport apply to switch between them*.
+In the resize part we update the viewport. In the render method, we call viewport apply. **If you use multiple viewports, you need to call viewport apply to switch between them**.
 ```java
 viewport.update(width, height, true ); // the 3rd parameter centers the view
                                                             // However, if it is centered, you cannot move the camera
 ...
 viewport.apply();
 ```
+ScreenViewport output:
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/09.52.12.png)
+
+ScreenViewport when the window is resized. Note that image is not stretched.
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/09.52.56.png)
+
+ExtendedViewport output. Note the red bar appear on top. If you squeeze the window from bottom, this bar will appear on the left:
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/09.53.34.png)
+
+StretchViewport output (see the next image to clearly see the stretching): 
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/09.54.07.png)
+
+StretchViewport. The output is stretched when I resize the window:
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/09.54.18.png)
+
+Fit viewport. Bars appear in both sides.
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/09.54.35.png)
+
+Fill viewport crops the image if it does not fit:
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/09.55.13.png)
