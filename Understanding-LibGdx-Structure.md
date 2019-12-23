@@ -106,4 +106,7 @@ Gdx.graphics.isFullscreen();
 ```java
 Gdx.input.isKeyPressed(Input.Keys.RIGHT);
 Gdx.input.getX(); //gets the touched x position 
+Gdx.input.getDeltaX(); // the different between the current pointer location and the last pointer location on the x-axis
+Gdx.input.setInputProcessor(...); // Sets the InputProcessor that will receive all touch and key input events.  
+// It will be called before the ApplicationListener.render() method each frame.
 ```
