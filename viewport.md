@@ -102,3 +102,91 @@ Fit viewport. Bars appear in both sides.
 
 Fill viewport crops the image if it does not fit:
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/09.55.13.png)
+
+## Multiple viewports
+We need to call viewport apply to switch between viewports. 
+Example: Suppose that we want out logo appear. However, we do not want it to be stretched as the background image gets stretched. So, we can use two different viewports, one for Hud, one for the background. See the code:
+
+```java
+public class viewportExercise extends ApplicationAdapter {
+    SpriteBatch batch;
+    Sprite img;
+    Sprite logo;
+    OrthographicCamera ortCamera;
+    Viewport viewport;
+    Viewport hudViewport;
+
+    @Override
+    public void create () {
+        batch = new SpriteBatch();
+        img = new Sprite (new Texture("isometric_map.jpg"));
+        logo = new Sprite (new Texture("coollogo_com.png"));
+        ortCamera = new OrthographicCamera();
+        //viewport = new ScreenViewport(ortCamera);
+        //viewport = new ExtendViewport(img.getTexture().getWidth(), img.getTexture().getHeight(),ortCamera);
+        viewport = new StretchViewport(img.getTexture().getWidth(), img.getTexture().getHeight(),ortCamera);
+        //viewport = new FitViewport(img.getTexture().getWidth(), img.getTexture().getHeight(),ortCamera);
+        //viewport = new FillViewport(img.getTexture().getWidth(), img.getTexture().getHeight(),ortCamera);
+
+        hudViewport = new ExtendViewport(logo.getTexture().getWidth(),logo.getTexture().getHeight());
+    }
+
+    @Override
+    public void render () {
+        Gdx.gl.glClearColor(1, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        viewport.apply();
+        batch.setProjectionMatrix(ortCamera.combined);
+        batch.begin();
+        img.draw(batch);
+        batch.end();
+
+        hudViewport.apply();
+        batch.setProjectionMatrix(hudViewport.getCamera().combined);
+        batch.begin();
+        logo.draw(batch);
+        batch.end();
+
+    }
+
+    @Override
+    public void dispose () {
+        batch.dispose();
+        img.getTexture().dispose();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true ); // the 3rd parameter centers the view
+                                                            // However, if it is centered, you cannot move the camera
+        hudViewport.update(width, height, true);
+
+    }
+```
+Hud viewport is chosen to be extended viewport because we do not want out logo clipped when it does not fit the screen.
+Output view:
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/11.59.14.png)
+When the window is resized, the background is stretched but the logo is not effected.
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/11.59.34.png)
+
+Example 2: Now, suppose we want to draw our logo to top. Unfortunately there is on align top option in viewports. So, we need to calculate it manually. We want to change **setScreenY** property of the viewport to offset the image.
+However, we cannot use *window height - image height* to find the left-bottom position of the logo because image height is different that height of the image drawn. So, we need to first find how many pixels does the image height takes on the window. We can do it by project operation which tells us how many pixels corresponds how many pixels on the window.
+
+Also, we do not want the calculated height to be less than 0. So, I used **clamp**.
+See the code below. 
+```java
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true ); // the 3rd parameter centers the view
+                                                            // However, if it is centered, you cannot move the camera
+        hudViewport.update(width, height, true);
+
+        Vector3 logoHeightV3 = hudViewport.project(new Vector3(0,logo.getTexture().getHeight(),0));
+        int logoHeight = (int)logoHeightV3.y;
+        hudViewport.setScreenY(MathUtils.clamp(height - logoHeight,
+                0, height));
+    }
+
+```
+Output image: I have resized the window to show stretching of the background.
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/12.12.55.png)
