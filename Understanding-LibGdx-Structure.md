@@ -84,3 +84,11 @@ public class MyScreen implements Screen {
 }
 ```
 We can also use `ScreenAdapter` to skip implementing unused methods.
+
+# Gdx
+Gdx class is a very handy one. It can access to almost any unit of the game such as network, input, app, graphics etc.
+Let's see some useful ones:
+
+## Gdx.app
+* Gdx.app.log(TAG, "This is my message");
+    This logs into the terminal
