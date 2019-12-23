@@ -47,5 +47,6 @@ Called when this screen becomes the current screen for a Game.
 `camera` manages how you see the world. It can move around, zoom or rotate. Viewport helps keeping the aspect ratio of the camera view.
 
 General structure of a game is shown below:
-//image 12.50.26
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/12.50.26.png)
 Figure The image is taken from Udacity course.
