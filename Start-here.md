@@ -8,4 +8,5 @@ Check out in this order:
     * [Time](https://github.com/aspirintr/LibGDX-Exercises/wiki/Time)
     * [Shape Renderer](https://github.com/aspirintr/LibGDX-Exercises/wiki/Shape-Renderer)
     * [Text](https://github.com/aspirintr/LibGDX-Exercises/wiki/Text)
+    * [File loading](https://github.com/aspirintr/LibGDX-Exercises/wiki/File-Loading)
 * [Resources](https://github.com/aspirintr/LibGDX-Exercises/wiki/Resources)
