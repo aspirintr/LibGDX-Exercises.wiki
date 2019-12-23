@@ -11,4 +11,5 @@ Check out in this order:
     * [Text](https://github.com/aspirintr/LibGDX-Exercises/wiki/Text)
     * [File loading](https://github.com/aspirintr/LibGDX-Exercises/wiki/File-Loading)
     * [Texture](https://github.com/aspirintr/LibGDX-Exercises/wiki/Texture)
+    * [Useful](https://github.com/aspirintr/LibGDX-Exercises/wiki/Useful)
 * [Resources](https://github.com/aspirintr/LibGDX-Exercises/wiki/Resources)
