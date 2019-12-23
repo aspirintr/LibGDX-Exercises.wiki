@@ -5,5 +5,5 @@ Check out in this order:
 2. [Camera, Aspect ratio, Unproject](https://github.com/aspirintr/LibGDX-Exercises/wiki/Camera,-Aspect-ratio,-Unproject)
 3. [Viewport](https://github.com/aspirintr/LibGDX-Exercises/wiki/viewport)
 4. Others
-    a. [Time](https://github.com/aspirintr/LibGDX-Exercises/wiki/Time)
+    1. [Time](https://github.com/aspirintr/LibGDX-Exercises/wiki/Time)
 5. [Resources](https://github.com/aspirintr/LibGDX-Exercises/wiki/Resources)
