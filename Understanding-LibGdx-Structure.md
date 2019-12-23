@@ -93,5 +93,13 @@ Let's see some useful ones:
 * `Gdx.app.log(TAG, "This is my message"); ` 
 This logs into the terminal  
 `Gdx.app.setLogLevel(Application.LOG_NONE); // Don't log anything`  
-`Gdx.app.debug(TAG, "Experimental feature worked!");`  
+`Gdx.app.debug(TAG, "Experimental feature worked!");` 
+`Gdx.app.error(TAG, "We're about to crash.", throwable);` 
+## Gdx.graphics
+```java
+        Gdx.graphics.getHeight(); //Window height
+        Gdx.graphics.getDeltaTime(); // Time passes since the last rendered frame
+        Gdx.graphics.getFramesPerSecond();
+        Gdx.graphics.isFullscreen();
+```  
 
