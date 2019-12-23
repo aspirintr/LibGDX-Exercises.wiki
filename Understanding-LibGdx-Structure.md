@@ -83,3 +83,4 @@ public class MyScreen implements Screen {
     }
 }
 ```
+We can also use `ScreenAdapter` to skip implementing unused methods.
