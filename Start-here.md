@@ -6,4 +6,6 @@ Check out in this order:
 * [Viewport](https://github.com/aspirintr/LibGDX-Exercises/wiki/viewport)
 * Others
     * [Time](https://github.com/aspirintr/LibGDX-Exercises/wiki/Time)
+    * [Shape Renderer](https://github.com/aspirintr/LibGDX-Exercises/wiki/Shape-Renderer)
+    * [Text](https://github.com/aspirintr/LibGDX-Exercises/wiki/Text)
 * [Resources](https://github.com/aspirintr/LibGDX-Exercises/wiki/Resources)
