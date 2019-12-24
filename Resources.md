@@ -6,6 +6,8 @@ https://libgdx.badlogicgames.com/ci/nightlies/docs/api/
 * Udacity 2: https://github.com/udacity/ud406
 * Udacity 2 videos https://classroom.udacity.com/courses/ud406
 ## Goes well with
-* Spline 2D  
+* Spline 2D: Character animation creator. Splines are attached to textures.  
 Example: https://github.com/EsotericSoftware/spine-superspineboy
+* Overlap 2D: Map and UI editor. It is down now. But you can find it on github.  
+Supported by libgdx: gdx-setup.jar -> tools -> overlap 2d
 
