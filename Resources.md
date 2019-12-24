@@ -1,6 +1,7 @@
 ## Library documentation
-Default library documentation:
+* Default library documentation:
 https://libgdx.badlogicgames.com/ci/nightlies/docs/api/
+* https://libgdx.info/
 ## Sample Codes
 * Udacity 1: https://github.com/udacity/ud405/
 * Udacity 2: https://github.com/udacity/ud406
