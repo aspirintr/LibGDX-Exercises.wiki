@@ -259,6 +259,16 @@ public class MyParticles extends ApplicationAdapter {
 	}
 }
 ```
+We need 4 classes from Talos library,
+1. ParticleEffectInstance
+2. ParticleRenderer (which will be a SpriteBatchParticleRenderer instance)
+3. ParticleEffectDescriptor
+4. SpriteBatchParticleRenderer  
+See the usage in the code above.
+
+However, I had a major issue about the size of the particle. I couldn't find a way to scale the Talos particle object. So what I did is, I have created a camera which zoom in to 10x10 pixel. In this way the particle effect was visible.  
+Another size related problem was, there is no method to give the size of the particle object.  
+(But please bear in mind that I am pretty new to libgdx and also java and Android studio. Please update this file If you know a better way.)
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/00.54.10.gif)  
 Figure: Taros! particle editor output file is imported and running on libGDX
