@@ -142,7 +142,8 @@ Apart from "talos.p" file we will need "fire.png" file. It can be found in the s
 
 ### Importing Talos runtime library into LibGdx
 * I have downloaded and build the sourcecode of Talos. 
-* The runtime library to be imported to libgdx is named talos-libgdx-0.0.1.jar and can be found at `/../talos-v.1.0.6/runtimes/talos-libgdx/build/libs/talos-libgdx-0.0.1.jar`
+* The runtime library to be imported to libgdx is named talos-libgdx-0.0.1.jar and can be found at `/../talos-v.1.0.6/runtimes/talos-libgdx/build/libs/talos-libgdx-0.0.1.jar`  
+(I have watched and learned importing jars from [this](https://youtu.be/KQhgIPED--A) video.)
 * Now, open the libgdx project you have created. I use Android Studio.
 * In Android Studio, 
     * go to File > Project Structure. 
