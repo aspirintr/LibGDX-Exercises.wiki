@@ -84,3 +84,10 @@ In TexturePacker GUI,
 * Algorithm => basic
 * Trim => None
 * Size => PoT power of 2
+# Particles
+See https://youtu.be/HXYqg3G5kCo
+For some reason, the following method did not worked in my Mac air. Particle Editor GUI appeared but the preview window was black.
+* ~~Generate libgdx code (gdx-setup.jar) with tools selected.~~
+* Open "Project" view rather than "android" view. (A dropbox At the top bar)
+* Go to External Libraries -> Gradle: gdx-tools -> com.badlogic.gdx -> tools -> particle editor -> ParticleEditor
+* Right click and choose "build" for Particle Editor. A window will appear. Set "Use classpath module:" to "desktop".
