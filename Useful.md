@@ -139,6 +139,7 @@ You can download Talos source code or jar file `[here](https://github.com/rockbi
 
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/00.54.10.gif)
+Figure: Taros! particle editor output file is imported and running on libGDX
 
 ## Download particles:  
 https://github.com/raeleus/Particle-Park
