@@ -124,7 +124,7 @@ This code moves the particles from left to right.
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.48.04.png)
 
-## Taros! particle editor
+## Taros! a new particle editor (2019)
 I found another particle editor compatible with libgdx: https://youtu.be/aXse8XQ1IQQ  
 https://github.com/rockbite/talos/releases
 
