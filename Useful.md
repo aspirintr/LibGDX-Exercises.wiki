@@ -92,12 +92,6 @@ For some reason, the following method did not worked in my Mac air. Particle Edi
 * ~~Go to External Libraries -> Gradle: gdx-tools -> com.badlogic.gdx -> tools -> particle editor -> ParticleEditor~~
 * ~~Right click and choose "build" for Particle Editor. A window will appear. Set "Use classpath module:" to "desktop".~~
 
-I found another particle editor compatible with libgdx: https://youtu.be/aXse8XQ1IQQ  
-https://github.com/rockbite/talos/releases
-
-run: java -XstartOnFirstThread -jar talos.1.0.6.jar  
-I couldn't include this library in libgdx.
-
 If you could manage to export file from the particle editor, here is how you use it
 
 ```java
@@ -130,7 +124,23 @@ This code moves the particles from left to right.
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.48.04.png)
 
-Download particles:  
+## Taros! particle editor
+I found another particle editor compatible with libgdx: https://youtu.be/aXse8XQ1IQQ  
+https://github.com/rockbite/talos/releases
+
+As of now (Dec 2019), there is no documentation of this particle editor. No tutorial about libgdx integration what so ever. It took some time for me to figure out things. Here, I will share my way of
+* exporting from Taros
+* importing Taros runtime library to libgdx,
+* running the particle that I have created
+
+### Running the editor
+You can download Talos source code or jar file `[here](https://github.com/rockbite/talos/releases)`. I have first downloaded jar file but `java -jar talos.1.0.6.jar` gave an error about thread priority or something like that. I solved that by running the command with `-XstartOnFirstThread` option:  
+* run `java -XstartOnFirstThread -jar talos.1.0.6.jar`  
+
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/00.54.10.gif)
+
+## Download particles:  
 https://github.com/raeleus/Particle-Park
 
 
