@@ -95,5 +95,5 @@ For some reason, the following method did not worked in my Mac air. Particle Edi
 I found another particle editor compatible with libgdx: https://youtu.be/aXse8XQ1IQQ  
 https://github.com/rockbite/talos/releases
 
-run: java -XstartOnFirstThread -jar talos.1.0.6.jar
+run: java -XstartOnFirstThread -jar talos.1.0.6.jar  
 I couldn't include this library in libgdx
