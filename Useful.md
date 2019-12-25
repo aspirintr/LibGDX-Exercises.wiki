@@ -130,4 +130,7 @@ This code moves the particles from left to right.
 
 ![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.48.04.png)
 
+Download particles:  
+https://github.com/raeleus/Particle-Park
+
 
