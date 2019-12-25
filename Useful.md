@@ -96,4 +96,38 @@ I found another particle editor compatible with libgdx: https://youtu.be/aXse8XQ
 https://github.com/rockbite/talos/releases
 
 run: java -XstartOnFirstThread -jar talos.1.0.6.jar  
-I couldn't include this library in libgdx
+I couldn't include this library in libgdx.
+
+If you could manage to export file from the particle editor, here is how you use it
+
+```java
+        ParticleEffect pe;
+	@Override
+	public void create () {
+		batch = new SpriteBatch();
+		pe = new ParticleEffect();
+		pe.load(Gdx.files.internal("talos.p"), Gdx.files.internal(""));
+		pe.getEmitters().first().setPosition(Gdx.graphics.getWidth()*0,Gdx.graphics.getHeight()/2);
+		pe.start();
+	}
+
+	@Override
+	public void render () {
+                ...
+		float pex = pe.getEmitters().first().getX();
+		float pey = pe.getEmitters().first().getY();
+		pe.getEmitters().first().setPosition(pex+5, pey);
+		pe.update(Gdx.graphics.getDeltaTime());
+		batch.begin();
+		pe.draw(batch);
+		batch.end();
+		if (pe.isComplete()){
+			pe.reset();
+		}
+	}
+```
+This code moves the particles from left to right.
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/19.48.04.png)
+
+
