@@ -135,10 +135,132 @@ As of now (Dec 2019), there is no documentation of this particle editor. No tuto
 
 ### Running the editor
 You can download Talos source code or jar file `[here](https://github.com/rockbite/talos/releases)`. I have first downloaded jar file but `java -jar talos.1.0.6.jar` gave an error about thread priority or something like that. I solved that by running the command with `-XstartOnFirstThread` option:  
-* run `java -XstartOnFirstThread -jar talos.1.0.6.jar`  
+* run `java -XstartOnFirstThread -jar talos.1.0.6.jar`
+* Open "fire" example from File menu
+* Export it as "talos.p"  
+Apart from "talos.p" file we will need "fire.png" file. It can be found in the sourcecode folders. or download from [here](https://github.com/rockbite/talos/blob/c3beadba377177db6f6198367bafd9305cd6fb97/runtimes/talos-libgdx/assets/fire.p).
+
+### Importing Talos runtime library into LibGdx
+* I have downloaded and build the sourcecode of Talos. 
+* The runtime library to be imported to libgdx is named talos-libgdx-0.0.1.jar and can be found at `/../talos-v.1.0.6/runtimes/talos-libgdx/build/libs/talos-libgdx-0.0.1.jar`
+* Now, open the libgdx project you have created. I use Android Studio.
+* In Android Studio, 
+    * go to File > Project Structure. 
+    * Select *modules* and click the + sign at the top to add a new module. 
+    * Choose *import jar module*. It will take a while to update the gradle. So wait a minute to be sure that it is added.
+    * select *dependencies* and select *core* folder. Add new dependency and choose Taros library. 
+Now you should be able to add library methods to your code and compile the code without an error.
+
+### Running the particle example
+* Now you should have a "talos.p" file and "[fire.png](https://github.com/rockbite/talos/blob/c3beadba377177db6f6198367bafd9305cd6fb97/runtimes/talos-libgdx/assets/fire.p) file. 
+Copy those two files into android/assets folder.
+
+As I said, there is no documentation of Talos (Not that I know of) so I have checked out demo codes in the sourcecode of Talos ([here](https://github.com/rockbite/talos/tree/master/runtimes/talos-libgdx/test/com/talosvfx/talos/runtime/test)). The following is the code that runs the Talos example:
+
+```java
+package com.mygdx.game;
+
+import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.ParticleEffect;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.rockbite.tools.talos.runtime.ParticleEffectDescriptor;
+import com.rockbite.tools.talos.runtime.ParticleEffectInstance;
+import com.rockbite.tools.talos.runtime.ScopePayload;
+import com.rockbite.tools.talos.runtime.assets.BaseAssetProvider;
+import com.rockbite.tools.talos.runtime.render.ParticleRenderer;
+import com.rockbite.tools.talos.runtime.render.SpriteBatchParticleRenderer;
+
+public class MyParticles extends ApplicationAdapter {
+	SpriteBatch batch;
+	ParticleEffectInstance particleEffect;
+	ParticleRenderer particleRenderer;
+	ParticleEffectDescriptor particleEffectDescriptor;
+	//private static ScopePayload scope = new ScopePayload();
+	OrthographicCamera particleCamera;
 
 
-![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/00.54.10.gif)
+
+	@Override
+	public void create () {
+		batch = new SpriteBatch();
+		particleEffectDescriptor = new ParticleEffectDescriptor();
+		TextureAtlas atlas = new TextureAtlas();
+		atlas.addRegion("fire", new TextureRegion(new TextureRegion(new Texture(Gdx.files.internal("fire.png")))));
+		particleEffectDescriptor.setAssetProvider(new TestAssetProvider(atlas));
+		particleEffectDescriptor.load(Gdx.files.internal("talos.p"));
+		particleEffect = particleEffectDescriptor.createEffectInstance();
+		//particleEffect.setScope(scope);
+		particleEffect.loopable = true;
+		particleRenderer = new SpriteBatchParticleRenderer(batch);
+
+		float particleCameraWidth=10f, particleCameraHeight=10f;
+
+		particleCamera = new OrthographicCamera(particleCameraWidth,particleCameraHeight);
+		particleCamera.position.set(Gdx.graphics.getWidth()/2, Gdx.graphics.getHeight()/2, 0);
+
+	}
+
+	@Override
+	public void render () {
+		Gdx.gl.glClearColor(0, 0, 0, 1);
+		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+		particleEffect.update(Gdx.graphics.getDeltaTime());
+
+		particleCamera.update();
+		batch.setProjectionMatrix(particleCamera.combined);
+		batch.begin();
+		particleRenderer.render(particleEffect);
+		batch.end();
+	}
+	
+	@Override
+	public void dispose () {
+		batch.dispose();
+	}
+	@Override
+	public  void resize(int width, int height){
+		//particleEffect.restart();
+		//particleEffect.resume();
+		particleEffect.setPosition(width/2, height/2 - 4);
+		particleCamera.position.set(Gdx.graphics.getWidth()/2, Gdx.graphics.getHeight()/2, 0);
+
+	}
+
+        // I copied the following class from the source code of Talos
+	public class TestAssetProvider extends BaseAssetProvider {
+
+		private final TextureAtlas atlas;
+
+		public TestAssetProvider (final TextureAtlas atlas) {
+			this.atlas = atlas;
+
+			setAssetHandler(TextureRegion.class, new AssetHandler<TextureRegion>() {
+				@Override
+				public TextureRegion findAsset (String assetName) {
+					return atlas.findRegion(assetName);
+				}
+			});
+
+			setAssetHandler(Sprite.class, new AssetHandler<Sprite>() {
+				@Override
+				public Sprite findAsset (String assetName) {
+					return atlas.createSprite(assetName);
+				}
+			});
+		}
+	}
+}
+```
+
+![](https://github.com/aspirintr/LibGDX-Exercises/blob/master/wikiImages/00.54.10.gif)  
 Figure: Taros! particle editor output file is imported and running on libGDX
 
 ## Download particles:  
