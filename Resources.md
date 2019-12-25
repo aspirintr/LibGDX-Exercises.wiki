@@ -14,5 +14,7 @@ Supported by libgdx: gdx-setup.jar -> tools -> overlap 2d
 ## Download designs
 * Particles  
 https://github.com/raeleus/Particle-Park
+* Scene2D UI samples:  
+https://ray3k.wordpress.com/artwork/
 
 
