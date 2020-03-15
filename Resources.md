@@ -2,6 +2,8 @@
 * Default library documentation:
 https://libgdx.badlogicgames.com/ci/nightlies/docs/api/
 * https://libgdx.info/
+## Tutorials
+* LibGDX Zombie Bird Tutorial: http://www.kilobolt.com/day-9-finishing-gameplay-and-basic-ui.html
 ## Sample Codes
 * Udacity 1: https://github.com/udacity/ud405/
 * Udacity 2: https://github.com/udacity/ud406
