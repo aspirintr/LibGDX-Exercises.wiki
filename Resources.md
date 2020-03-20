@@ -4,6 +4,7 @@ https://libgdx.badlogicgames.com/ci/nightlies/docs/api/
 * https://libgdx.info/
 ## Tutorials
 * LibGDX Zombie Bird Tutorial: http://www.kilobolt.com/day-9-finishing-gameplay-and-basic-ui.html
+* Why you should use SI units (meters) instead of pixels: (banana units) https://xoppa.github.io/blog/pixels/
 ## Sample Codes
 * Udacity 1: https://github.com/udacity/ud405/
 * Udacity 2: https://github.com/udacity/ud406
